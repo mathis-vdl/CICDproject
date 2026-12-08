@@ -32,6 +32,9 @@ jobs:
       - name: Install server dependencies
         working-directory: bloglist/server
         run: npm install
+      - name: Lint server
+        working-directory: bloglist/server
+        run: npm run lint
       - name: Install client dependencies
         working-directory: bloglist/client
         run: npm install
