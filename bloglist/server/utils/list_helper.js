@@ -1,6 +1,6 @@
 const _ = require("lodash");
 
-const dummy = (blogs) => {
+const dummy = () => {
   return 1;
 };
 
@@ -39,4 +39,4 @@ const mostLikes = (blogs) => {
   return _.maxBy(authors, "likes");
 };
 
-module.exports = { dummy, totalLikes, favoriteBlog, mostBlogs, mostLikes};
+module.exports = { dummy, totalLikes, favoriteBlog, mostBlogs, mostLikes };
