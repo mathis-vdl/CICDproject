@@ -25,6 +25,8 @@ const App = () => {
   const logout = useUserStore((state) => state.logout)
   const notify = useNotification()
 
+  const lintTest = 'oops'
+
   const navigate = useNavigate()
   const match = useMatch('/blogs/:id')
 
