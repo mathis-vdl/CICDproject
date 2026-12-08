@@ -1,0 +1,58 @@
+name: Deployment pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-24.04
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
+    env:
+      PORT: 3001
+      SECRET: ci-test-secret
+      TEST_MONGODB_URI: mongodb://localhost:27017/bloglist-test
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Install server dependencies
+        working-directory: bloglist/server
+        run: npm install
+      - name: Install client dependencies
+        working-directory: bloglist/client
+        run: npm install
+      - name: Lint client
+        working-directory: bloglist/client
+        run: npm run lint
+      - name: Test client
+        working-directory: bloglist/client
+        run: npm test
+      - name: Test server
+        working-directory: bloglist/server
+        run: npm test
+      - name: Build client
+        working-directory: bloglist/client
+        run: npm run build
+      - name: Install e2e dependencies
+        working-directory: bloglist-tests
+        run: npm install
+      - name: Install Playwright browsers
+        working-directory: bloglist-tests
+        run: npx playwright install --with-deps
+      - name: Run e2e tests
+        working-directory: bloglist-tests
+        run: npx playwright test
