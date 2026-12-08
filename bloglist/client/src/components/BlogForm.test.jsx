@@ -18,6 +18,6 @@ test('BlogForm calls createBlog with the right details', async () => {
   expect(createBlog.mock.calls[0][0]).toEqual({
     title: 'A new blog',
     author: 'Mathis',
-    url: 'https://hzguvoihpdjoq',
+    url: 'https://example.com/new',
   })
 })
