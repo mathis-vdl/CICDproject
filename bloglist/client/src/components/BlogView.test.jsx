@@ -10,6 +10,7 @@ describe('BlogView', () => {
     url: 'https://olkijuyhgtr',
     likes: 7,
     user: { username: 'mvidal', name: 'Mathis Vidal', id: 'u1' },
+    comments: [],
   }
 
   const renderView = (user) => {
@@ -21,14 +22,14 @@ describe('BlogView', () => {
     expect(screen.getByText('Testing the single blog view', { exact: false })).toBeDefined()
     expect(screen.getByText('https://olkijuyhgtr')).toBeDefined()
     expect(screen.getByText('likes 7', { exact: false })).toBeDefined()
-    expect(screen.queryAllByRole('button')).toHaveLength(0)
+    expect(screen.queryByRole('button', { name: 'like' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'remove' })).toBeNull()
   })
 
   test('logged in user who is not the creator sees only the like button', () => {
     renderView({ username: 'other', name: 'Other User' })
     expect(screen.getByRole('button', { name: 'like' })).toBeDefined()
     expect(screen.queryByRole('button', { name: 'remove' })).toBeNull()
-    expect(screen.queryAllByRole('button')).toHaveLength(1)
   })
 
   test('the creator sees both like and remove buttons', () => {
